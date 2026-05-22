@@ -4,6 +4,84 @@
     box-sizing: border-box;
 }
 
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url("fonts/helvetica-neue.woff2") format("woff2"),
+         url("fonts/helvetica-neue.woff") format("woff");
+    font-weight: normal;
+    font-style: normal;
+}
+
 :root {
-    margin: 60px;
+    font-family: 'Helvetica Neue', sans-serif;
+    --background-color: #343a40;
+    --dashboard-background-color: #f8f9fa;
+    --card-background-color: #f9f9f9;
+    --primary-text-color: #212529;
+    --secondary-text-color: #6c757d;
+    --accent-color: #212529;
+    --border-radius: 8px;
+    --transition-speed: 0.2s;
+    --padding: 20px;
+    --margin: 20px;
+}
+
+body {
+    background-color: var(--background-color);
+    min-height: 100vh;
+}
+
+.dashboard{
+    min-height: 100vh;
+    gap: 20px;
+    background-color: var(--dashboard-background-color);
+    border-radius: var(--border-radius);
+    padding: var(--padding);
+    margin: var(--margin);
+}
+
+.dashboard-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 80px 1fr 1fr;
+    grid-template-areas:
+        "header header header"
+        "total chart chart"
+        "form form transactions";
+    gap: 10px;
+}
+
+/* Define grid areas */
+header { grid-area: header; }
+.card-total { grid-area: total; }
+.card-chart { grid-area: chart; }
+.card-form { grid-area: form; }
+.card-transactions { grid-area: transactions; }
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--card-background-color);
+    border-radius: var(--border-radius);
+    padding: var(--padding);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: box-shadow var(--transition-speed);
+    overflow: hidden;
+}
+
+.card-total:hover, .card-chart:hover, .card-form:hover, .card-transactions:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.02);
+}
+
+.card-header {
+    font-size: 0.9rem;
+    color: var(--primary-text-color);
+    margin-bottom: 10px;
+    justify-content: center;
+}
+.card-transactions {
+    overflow-y: auto;
+    max-height: 400px;
 }

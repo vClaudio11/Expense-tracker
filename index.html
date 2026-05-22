@@ -11,46 +11,43 @@
     
     <!-- user dashboard -->
      <div class="dashboard">
-        <header>
-            <h1>Expense Tracker</h1>
-            <p>Welcome to your expense tracker!</p>
-        </header>
+         
+         <!-- Dashboard content -->
+         <div class="dashboard-inner">
 
-        <!-- Dashboard content -->
-        <div class="dashboard-inner">
+             <header class="card card-header">
+                 <h1>Expense Tracker</h1>
+                 <p>Welcome to your expense tracker!</p>
+             </header>
+             
+            <!-- Total expenses are displayed here -->
+            <div class="card card-total">
+                <h2>Total Expenses</h2>
+                <p id="total-amount">$0.00</p>
+            </div>
             
+            <!-- Expense chart -->
+            <div class="card card-chart">
+                <h2>Expense Chart</h2>
+                <canvas id="expense-chart"></canvas>
+            </div>
+
             <!-- User form area -->
-             <div class="card-form">
-                <h2>Expense Tracker</h2>
+             <div class="card card-form">
+                <h2>Add Expense</h2>
                     <input type="text" id="description" placeholder="Description" required>
                     <input type="number" id="amount" placeholder="Amount" required>
                     <button type="button">Add Expense</button>
             </div>
         
             <!-- Expense list area -->
-            <div class="form-transactions">
+            <div class="card card-transactions">
                 <h2>Expenses</h2>
                 <ul id="expense-list"></ul>
                     <p id="empty-message">No expenses added yet.</p>
             </div>
         
-            <!-- Total expenses are displayed here -->
-            <div class="card-total">
-                <h2>Total Expenses</h2>
-                <p id="total-amount">$0.00</p>
-            </div>
-
-            <!-- Expense chart -->
-            <div class="card-chart">
-                <h2>Expense Chart</h2>
-                <canvas id="expense-chart"></canvas>
-            </div>
-
         </div>
-
-
     </div>
-
-
 </body>
 </html>
