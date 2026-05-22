@@ -157,8 +157,8 @@ header { grid-area: header; }
     gap: 10px;
 }
 
-#income-info, 
-#expense-info {
+#income-amount, 
+#expense-amount {
     font-size: 0.8rem;
 }
 
@@ -250,14 +250,17 @@ header { grid-area: header; }
     font-size: 1rem;
 }
 
-.card-form button:hover {
-    filter: invert(1);
-}
-
 
 /* Expense chart */
 .card-chart {
     padding: var(--padding);
     text-transform: uppercase;
     font-size: var(--card-font-size);
+}
+
+
+/* Button active states */
+.expense-buttons button.active {
+   filter: invert(1);
+   transition: all 0.15s ease;
 }
