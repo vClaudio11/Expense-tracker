@@ -4,16 +4,20 @@
     box-sizing: border-box;
 }
 
+/*  will replace with a minimalist font 
+
 @font-face {
-    font-family: 'Helvetica Neue';
-    src: url("fonts/helvetica-neue.woff2") format("woff2"),
-         url("fonts/helvetica-neue.woff") format("woff");
+    font-family: 'Helvetica Light';
+    src: url("fonts/helvetica-light.ttf2") format("ttf2"),
+         url("fonts/helvetica-light.ttf") format("ttf");
     font-weight: normal;
     font-style: normal;
 }
 
+ */
+
 :root {
-    font-family: 'Helvetica Neue', sans-serif;
+    font-family: Helvetica Neue Light, sans-serif;
     --background-color: #343a40;
     --dashboard-background-color: #f8f9fa;
     --card-background-color: #f9f9f9;
@@ -49,7 +53,7 @@ body {
     grid-template-areas:
         "header header header"
         "total chart chart"
-        "form form transactions";
+        "transactions transactions form";
     gap: 10px;
 }
 
@@ -74,8 +78,8 @@ header { grid-area: header; }
     overflow: hidden;
 }
 
-.card-total:hover, .card-chart:hover, .card-form:hover, .card-transactions:hover {
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+.card-balance:hover, .card-chart:hover, .card-form:hover, .card-transactions:hover {
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3);
     transform: scale(1.02);
 }
 
@@ -86,43 +90,82 @@ header { grid-area: header; }
     color: var(--primary-text-color);
     margin-bottom: 10px;
     justify-content: center;
+    text-transform: uppercase;
 }
 
 
 /* Expense transactions */
 .card-transactions {
-    padding: var(--padding);
+    padding: var(--padding) 0 var(--padding) 0;
     text-transform: uppercase;
     font-size: var(--card-font-size);
     overflow-y: auto;
     max-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%
+}
+
+.card-form h2 {
+    padding-bottom: 16px;
+}
+
+.card-transactions-inner {
+    width: 100%;
+    border-top: 1px solid #ccc;
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 
 /* Expense total */
-.card-total {
+.card-balance {
     padding: var(--padding);
-    text-transform: uppercase;
     display: flex;
     flex-direction: column;
+    text-transform: uppercase;
     align-items: center;
-    justify-content: ;
     text-align: center;
+    justify-content: space-between;
     gap: 15px;
     font-size: var(--card-font-size);
     color: var(--accent-color);
 }
 
 #total-amount {
-    font-size: 1.5rem;
+    font-size: 3rem;
     color: var(--secondary-text-color);
+    margin-top: 40px;
+}
+
+.income-expense-info {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 70px;
+    font-size: var(--card-font-size);
+    text-transform: capitalize;
+}
+
+.income-container,
+.expense-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#income-info, 
+#expense-info {
+    font-size: 0.8rem;
 }
 
 
-/* Expense form */
+/* Expense add/clear form */
 .card-form {
-    padding-top: var(--padding);
-    padding-bottom: var(--padding);
+    padding: var(--padding) 0 var(--padding) 0;
     font-size: var(--card-font-size);
     display: flex;
     flex-direction: column;
@@ -132,7 +175,7 @@ header { grid-area: header; }
 }
 
 .card-form h2 {
-    border-bottom: 1px solid var(--accent-color);
+    border-bottom: 1px solid #ccc;
     width: 100%;
     padding-bottom: 16px;
     text-align: center;
@@ -146,17 +189,19 @@ header { grid-area: header; }
 .expense-buttons button:first-child {
     border-radius: var(--border-radius) 0 0 var(--border-radius);
     border-right: none;
+    border-color: #ccc;
 }
 
 .expense-buttons button:last-child {
     border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    border-color: #ccc;
 }
 
 .expense-info {
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 100%;
+    width: 90%;
     gap: 10px;
 }
 
@@ -165,15 +210,15 @@ header { grid-area: header; }
     border: 1px solid #ccc;
     border-radius: var(--border-radius);
     font-size: 1rem;
-    width: 90%;
+    width: 100%;
 }
 
 #description {
-    padding: 30px;
+    padding: 30px 0 30px 15px;
     border: 1px solid #ccc;
     border-radius: var(--border-radius);
     font-size: 1rem;
-    width: 90%;
+    width: 100%;
 }
 
 .add-clear-buttons {
@@ -186,12 +231,14 @@ header { grid-area: header; }
     padding-left: var(--padding);
     padding-right: var(--padding);
     border-radius: 25px;
+    border-color: #ccc;
 }
 
 #clear-button {
     padding-left: 16px;
     padding-right: 16px;
     border-radius: 25px;
+    border-color: #ccc;
 }
 
 .card-form button {

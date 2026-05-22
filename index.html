@@ -20,9 +20,21 @@
              </header>
              
             <!-- Total expenses are displayed here -->
-            <div class="card card-total">
-                <h2>Balance</h2>
-                <p id="total-amount">$0.00</p>
+            <div class="card card-balance">
+                <div>      
+                    <h2>Balance</h2>
+                    <p id="total-amount">$0.00</p>
+                </div>
+                <div class="income-expense-info">
+                    <div class="income-container">
+                        <h2>Income</h2>
+                        <p id="income-info">$0.00</p>
+                    </div>
+                    <div class="expense-container">
+                        <h2>Expense</h2>
+                        <p id="expense-info">$0.00</p>
+                    </div>
+                </div>
             </div>
             
             <!-- Expense chart -->
@@ -51,8 +63,10 @@
             <!-- Expense list area -->
             <div class="card card-transactions">
                 <h2>Transactions</h2>
-                <ul id="expense-list"></ul>
-                    <p id="empty-message">No expenses added yet.</p>
+                <div class="card-transactions-inner">
+                    <ul id="expense-list"></ul>
+                        <p id="empty-message">No expenses added yet.</p>
+                </div>
             </div>
         
         </div>
