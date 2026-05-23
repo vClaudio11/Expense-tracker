@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Expense-Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
@@ -51,12 +56,15 @@
                         <button id="income-button" type="button">Income</button> 
                     </div>
                     <div class="expense-info">
-                        <input type="number" id="amount" placeholder="Amount" required>
+                        <input type="number" id="amount" min="0" placeholder="Amount" required>
                         <input type="text" id="description" placeholder="Description" required>
                     </div>
                     <div class="add-clear-buttons">
                         <button id="add-button" type="button">Add</button>
                         <button id="clear-button" type="button">Clear</button>
+                    </div>
+                    <div class="error-message-container hidden">
+                        <p id="error-message"></p>
                     </div>
             </div>
         
@@ -65,7 +73,7 @@
                 <h2>Transactions</h2>
                 <div class="card-transactions-inner">
                     <ul id="expense-list"></ul>
-                        <p id="empty-message">No expenses added yet.</p>
+                        <p id="empty-message" class="hidden">No expenses added yet.</p>
                 </div>
             </div>
         
