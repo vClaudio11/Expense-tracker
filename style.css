@@ -32,6 +32,8 @@
     --primary-text-color: #212529;
     --secondary-text-color: #343a40;
     --accent-color: #212529;
+    --income-button-color: #0066FF;
+    --expense-button-color: #FF2200;
     --border-radius: 5px;
     --transition-speed: 0.2s;
     --padding: 20px;
@@ -277,9 +279,18 @@ header { grid-area: header; }
 
 
 /* Button active states */
-.expense-buttons button.active {
-    filter: invert(1);
-    transition: all 0.15s ease;
+#expense-button.active {
+    background-color: var(--expense-button-color);
+    color: var(--dashboard-background-color);
+    font-weight: bold;
+    transition: all 0.1s ease;
+}
+
+#income-button.active {
+    background-color: var(--income-button-color);
+    color: var(--dashboard-background-color);
+    transition: all 0.1s ease;
+    font-weight: bold;
 }
 
 
