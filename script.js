@@ -98,8 +98,11 @@ function renderTransactions() {
 
         // add list description
         li.innerHTML = `
-            <span>${transaction.description}</span>
-            <span>${transaction.type === 'expense' ? '-': '+'}$${transaction.amount.toFixed(2)}</span>
+            <div class = 'list-inner-left'>
+                <span>${transaction.description}</span>
+            </div>
+            <div class = 'list-inner-right'></div>
+                <span>${transaction.type === 'expense' ? '-': '+'}$${transaction.amount.toFixed(2)}</span>
             <button class = 'delete-button' data-id=${transaction.id}>Delete</button>
         `;
         
