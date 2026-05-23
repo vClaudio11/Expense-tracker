@@ -1,6 +1,6 @@
 const totalAmount = document.querySelector('#total-amount');
 const incomeAmount = document.querySelector('#income-amount');
-const expenseAmount = document.querySelector('expense-amount');
+const expenseAmount = document.querySelector('#expense-amount');
 const expenseList = document.querySelector('#expense-list');
 const emptyMessage = document.querySelector('#empty-message');
 const amount = document.querySelector('#amount');
@@ -124,7 +124,7 @@ function updateTotals() {
             totalIncome = totalIncome + transaction.amount;
         }   else {
             totalBalance = totalBalance - transaction.amount;
-             totalExpense = totalExpense + transaction.amount;
+            totalExpense = totalExpense + transaction.amount;
         }
             
     });
@@ -151,6 +151,21 @@ function loadFromLocalStorage() {
     updateTotals();
 }
 
+function deleteTransaction(id) {
+    transactions = transactions.filter((transaction) => transaction.id !== id);
+
+    saveToLocalStorage();
+    loadFromLocalStorage();
+    updateTotals();
+}
+
+expenseList.addEventListener('click', (event) => {
+    if (event.target.classList.contains('delete-button')) {
+        const id = Number(event.target.dataset.id);
+        deleteTransaction(id);
+    }
+});
+
 addButton.addEventListener('click', addTransaction);
 
 clearButton.addEventListener('click', () => {
@@ -160,6 +175,7 @@ clearButton.addEventListener('click', () => {
     incomeButton.classList.remove('active');
     transactionType = 'expense';
 });
+
 
 
 loadFromLocalStorage();
