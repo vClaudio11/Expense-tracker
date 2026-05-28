@@ -5,7 +5,7 @@ you to store income or expense transactions
 
 ## Live Demo
 
-[vClaudio11.github.io/weather-app](https://vClaudio11.github.io/expense-tracker)
+[vClaudio11.github.io/expense-tracker](https://vClaudio11.github.io/expense-tracker)
 
 ## Screenshot
 
